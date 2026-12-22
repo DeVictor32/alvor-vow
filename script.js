@@ -2,7 +2,7 @@ const header = document.getElementById('siteHeader');
 let lastY = window.scrollY;
 window.addEventListener('scroll', () => { const y = window.scrollY; header.classList.toggle('scrolled', y > 40); header.classList.toggle('hidden', y > 180 && y > lastY); lastY = y; }, { passive: true });
 
-const revealObserver = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }); }, { threshold: .12 });
+const revealObserver = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } }); }, { rootMargin: '0px 0px 500px 0px', threshold: 0 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 const filterBtns = document.querySelectorAll('.filter-btn');
