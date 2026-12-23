@@ -24,7 +24,7 @@ form.addEventListener('submit', e => { e.preventDefault(); if (!form.checkValidi
 
 if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    gsap.fromTo('.hero-name',{scale:1,opacity:1,y:0,letterSpacing:'10px'},{scale:4.2,opacity:0,y:-40,letterSpacing:'22px',ease:'power1.in',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'70% top',scrub:true,invalidateOnRefresh:true}});
+    gsap.fromTo('.hero-name',{scale:1,opacity:1,y:0},{scale:4.2,opacity:0,y:-40,ease:'power1.in',immediateRender:false,scrollTrigger:{trigger:'.hero',start:'top top',end:'70% top',scrub:true,invalidateOnRefresh:true}});
     gsap.fromTo('.hero-photo img', { y: -26 }, { y: 26, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero-script', { y: -34, opacity: .25, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     window.addEventListener('load',()=>ScrollTrigger.refresh());
